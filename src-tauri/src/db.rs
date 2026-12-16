@@ -28,7 +28,7 @@ pub struct DbState(pub Mutex<Connection>);
 pub fn init_db(db_path: &PathBuf, _encryption_key: &str) -> Result<Connection> {
     let conn = Connection::open(db_path)?;
 
-    // TODO: Re-enable encryption for production!
+    // TODO: Re-enable encryption for production! (tracked in TODO.md)
     // SQLCipher encryption is temporarily disabled for development.
     // Uncomment the lines below to enable encryption:
     //

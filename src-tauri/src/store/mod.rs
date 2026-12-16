@@ -1,3 +1,7 @@
+// TODO: dead code. Not declared as `mod store` anywhere in main.rs, so this
+// doesn't compile into the app. Part of the same abandoned BMC abstraction
+// as model/bmc_base.rs. See TODO.md.
+
 use crate::prelude::*;
 use crate::utils::{map, XTakeVal};
 use std::collections::BTreeMap;

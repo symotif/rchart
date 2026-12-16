@@ -1,0 +1,6 @@
+# TODO
+
+Architectural/security items flagged during a CLAUDE.md audit (2026-12-16), not yet actioned:
+
+- [ ] **Remove or finish `src-tauri/src/model/` and `src-tauri/src/store/`.** Dead code — `main.rs` never declares `mod model` or `mod store`, so none of it compiles into the app, and `bmc_base.rs` doesn't even type-check on its own (undefined `Ctx`/`Object`/`Error`, a typo'd `strc`, empty function bodies). Either delete this abandoned generic BMC abstraction, or if the plan is still to migrate `db.rs` onto it, pick that back up deliberately instead of leaving it half-wired. See [CLAUDE.md](CLAUDE.md).
+- [ ] **Re-enable SQLCipher encryption-at-rest.** `init_db()` in [src-tauri/src/db.rs](src-tauri/src/db.rs) has the `pragma_update` calls for `key`/`cipher_*` commented out ("temporarily disabled for development"), and the encryption key falls back to a hardcoded string if `RCHART_DB_KEY` isn't set. The local SQLite DB holding patient PHI is currently unencrypted at rest. Needs a real key-derivation/storage story (OS keychain, or derived from auth) before this ships beyond local dev. See the existing inline `// TODO: Re-enable encryption for production!` at [src-tauri/src/db.rs:31](src-tauri/src/db.rs#L31).
