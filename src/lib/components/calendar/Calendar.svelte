@@ -256,13 +256,11 @@
 						{#each dayEvents.slice(0, maxVisibleEvents) as event}
 							<button
 								onclick={(e) => handleEventClick(event, e)}
-								class="event-dot w-full text-left px-1.5 py-0.5 text-xs rounded truncate text-white {getEventColor(event.type)} hover:opacity-80 transition-opacity"
+								class="event-dot w-full text-left px-1 py-px text-[10px] rounded truncate text-white {getEventColor(event.type)} hover:opacity-80 transition-opacity leading-tight"
 								title="{formatTime(event.date)} - {event.title}"
 							>
-								{#if internalViewMode === 'month'}
-									<span class="font-medium">{formatTime(event.date)}</span>
-									<span class="ml-1 truncate">{event.patientName || event.title}</span>
-								{/if}
+								<span class="font-medium">{formatTime(event.date)}</span>
+								<span class="ml-0.5 truncate">{event.patientName || event.title}</span>
 							</button>
 						{/each}
 						{#if dayEvents.length > maxVisibleEvents}
@@ -286,14 +284,14 @@
 						{isSelected(date) ? 'ring-2 ring-inset ring-blue-500' : ''}"
 				>
 					<!-- Date Header for Week View -->
-					<div class="text-center mb-2 pb-2 border-b border-gray-100 dark:border-gray-700">
-						<div class="text-xs text-gray-500 dark:text-gray-400 uppercase">{DAYS[date.getDay()]}</div>
-						<div
-							class="w-8 h-8 mx-auto flex items-center justify-center text-lg rounded-full mt-1
+					<div class="flex items-center justify-center gap-1.5 mb-2 pb-2 border-b border-gray-100 dark:border-gray-700">
+						<span
+							class="w-7 h-7 flex items-center justify-center text-sm rounded-full
 								{isToday(date) ? 'bg-blue-500 text-white font-semibold' : 'text-gray-700 dark:text-gray-200'}"
 						>
 							{date.getDate()}
-						</div>
+						</span>
+						<span class="text-xs text-gray-500 dark:text-gray-400">{DAYS[date.getDay()]}</span>
 					</div>
 
 					<!-- Events for Week View -->
@@ -301,13 +299,10 @@
 						{#each dayEvents as event}
 							<button
 								onclick={(e) => handleEventClick(event, e)}
-								class="w-full text-left p-2 text-xs rounded {getEventColor(event.type)} text-white hover:opacity-80 transition-opacity"
+								class="w-full text-left px-1.5 py-1 text-[11px] rounded {getEventColor(event.type)} text-white hover:opacity-80 transition-opacity"
 							>
-								<div class="font-semibold">{formatTime(event.date)}</div>
+								<div class="font-medium">{formatTime(event.date)}</div>
 								<div class="truncate">{event.patientName || event.title}</div>
-								{#if event.type}
-									<div class="text-white/80 truncate capitalize">{event.type}</div>
-								{/if}
 							</button>
 						{/each}
 					</div>
