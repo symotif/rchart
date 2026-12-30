@@ -1,55 +1,15 @@
 {
-	"$schema": "../node_modules/@tauri-apps/cli/schema.json",
-	"package": {
-		"productName": "rchart",
-		"version": "0.2.1"
-	},
+	"$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+	"productName": "rchart",
+	"version": "0.2.1",
+	"identifier": "com.symotif.rchart",
 	"build": {
-		"distDir": "../build",
-		"devPath": "http://localhost:8082",
+		"frontendDist": "../build",
+		"devUrl": "http://localhost:8082",
 		"beforeDevCommand": "",
 		"beforeBuildCommand": ""
 	},
-	"tauri": {
-		"bundle": {
-			"active": true,
-			"targets": "all",
-			"identifier": "com.symotif.rchart",
-			"icon": [
-				"icons/32x32.png",
-				"icons/128x128.png",
-				"icons/128x128@2x.png",
-				"icons/icon.icns",
-				"icons/icon.ico"
-			],
-			"resources": [],
-			"externalBin": [],
-			"copyright": "",
-			"category": "DeveloperTool",
-			"shortDescription": "",
-			"longDescription": "",
-			"deb": {
-				"depends": []
-			},
-			"macOS": {
-				"frameworks": [],
-				"minimumSystemVersion": "",
-				"exceptionDomain": "",
-				"signingIdentity": null,
-				"entitlements": null
-			},
-			"windows": {
-				"certificateThumbprint": null,
-				"digestAlgorithm": "sha256",
-				"timestampUrl": ""
-			}
-		},
-		"updater": {
-			"active": false
-		},
-		"allowlist": {
-			"all": true
-		},
+	"app": {
 		"windows": [
 			{
 				"title": "rchart",
@@ -62,6 +22,21 @@
 		],
 		"security": {
 			"csp": null
+		}
+	},
+	"bundle": {
+		"active": true,
+		"targets": "all",
+		"icon": [
+			"icons/32x32.png",
+			"icons/128x128.png",
+			"icons/128x128@2x.png",
+			"icons/icon.icns",
+			"icons/icon.ico"
+		],
+		"category": "DeveloperTool",
+		"windows": {
+			"digestAlgorithm": "sha256"
 		}
 	}
 }

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
-	import { invoke } from '@tauri-apps/api/tauri';
+	import { invoke } from '@tauri-apps/api/core';
 	import type { UserFullData, UserEducation, UserBadge, UserPresenceStatus, StatusDuration } from '$lib/types/user';
 	import { EDUCATION_TYPE_NAMES, BADGE_TYPE_INFO, USER_STATUS_CONFIG, STATUS_DURATION_OPTIONS } from '$lib/types/user';
 	import {

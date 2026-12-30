@@ -3,7 +3,7 @@
  * and updates the last edited timestamp in SyncStatusStore
  */
 
-import { invoke } from '@tauri-apps/api/tauri';
+import { invoke } from '@tauri-apps/api/core';
 import { updateLastEdited, setSyncing } from '../../stores/SyncStatusStore';
 
 // Type for Tauri command names

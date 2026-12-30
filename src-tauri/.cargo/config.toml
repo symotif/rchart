@@ -1,0 +1,4 @@
+# Prefer dependency versions whose MSRV supports the installed rustc, instead of
+# failing when a transitive crate (e.g. cargo-platform via tauri-utils) bumps its MSRV.
+[resolver]
+incompatible-rust-versions = "fallback"

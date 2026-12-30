@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
-	import { invoke } from '@tauri-apps/api/tauri';
+	import { invoke } from '@tauri-apps/api/core';
 	import { SearchStore, type SearchMode } from '../../stores/SearchStore';
 	import { addTab } from '../../stores/TabStore';
 	import type { SearchResult } from '$lib/types/search';

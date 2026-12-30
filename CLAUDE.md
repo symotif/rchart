@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-**rchart** is an offline-first Electronic Health Record (EHR) desktop app. SvelteKit (Svelte 5, runes) frontend, Tauri 1.x shell, Rust backend, SQLite (SQLCipher-capable) for local storage. Target: doctors/clinics running without a reliable connection.
+**rchart** is an offline-first Electronic Health Record (EHR) desktop app. SvelteKit (Svelte 5, runes) frontend, Tauri 2 shell, Rust backend, SQLite (SQLCipher-capable) for local storage. Target: doctors/clinics running without a reliable connection.
 
 ## Commands
 
@@ -21,7 +21,7 @@ yarn format             # prettier --write
 
 Rust backend (`src-tauri/`): `cargo build` / `cargo check` from that directory. There is no JS test runner configured (no vitest/jest/playwright) and no Rust test suite wired up despite `src-tauri/src/test.rs` existing — don't assume `yarn test` or `cargo test` does anything meaningful.
 
-`yarn dev:tauri` reads its dev server port from `vite-tauri-setup.json`, not from `vite.config.ts` directly — `vite.config.ts` itself parses that same JSON to pick its port, so the two must stay in sync if changed.
+`yarn dev:tauri` reads its dev server port from `vite-tauri-setup.json`, not from `vite.config.ts` directly — `vite.config.ts` itself parses that same JSON's `build.devUrl` to pick its port, so the two must stay in sync if changed.
 
 ## Architecture
 
@@ -57,4 +57,4 @@ To add a new persisted entity end-to-end:
 
 ### Build targets
 
-Frontend builds static via `@sveltejs/adapter-static` (`fallback: 'index.html'`) since it's served inside the Tauri webview, not a Node server. `tauri.conf.json` has `allowlist.all: true` (full Tauri API surface enabled) and targets Windows/macOS/Linux bundles.
+Frontend builds static via `@sveltejs/adapter-static` (`fallback: 'index.html'`) since it's served inside the Tauri webview, not a Node server. `tauri.conf.json` (Tauri 2 format) targets Windows/macOS/Linux bundles. Frontend permissions live in `src-tauri/capabilities/default.json` (currently just `core:default`); app-defined `db_*` commands need no entry there, but any Tauri plugin API (fs, dialog, etc.) used from the frontend must be granted in that file. `src-tauri/.cargo/config.toml` makes Cargo fall back to dependency versions compatible with the installed rustc, since Cargo.lock is gitignored.

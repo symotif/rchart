@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { addTab } from '../../stores/TabStore';
-	import { invoke } from '@tauri-apps/api/tauri';
+	import { invoke } from '@tauri-apps/api/core';
 	import { AppDataStore } from '../../stores/AppDataStore';
 	import type { Patient } from '$lib/types/patient';
 	import type { PatientList, PatientListColumn, PatientListWithPatients } from '$lib/types/patientList';

@@ -1,13 +1,13 @@
 use rusqlite::{Connection, Result, params};
 use std::sync::Mutex;
-use tauri::AppHandle;
+use tauri::{AppHandle, Manager};
 use std::path::PathBuf;
 
 /// Get the database path in the app's data directory
 pub fn get_db_path(app_handle: &AppHandle) -> PathBuf {
     let app_dir = app_handle
-        .path_resolver()
-        .app_dir()
+        .path()
+        .app_data_dir()
         .expect("Failed to get app data dir");
 
     // Create the directory if it doesn't exist

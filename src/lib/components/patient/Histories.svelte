@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { invoke } from '@tauri-apps/api/tauri';
+	import { invoke } from '@tauri-apps/api/core';
 	import CollapsibleSection from '$lib/components/ui/CollapsibleSection.svelte';
 	import type { Allergy, Vaccination, SocialHistory, FamilyHistory } from '$lib/types/patient';
 	import { ToastStore } from '../../../stores/ToastStore';

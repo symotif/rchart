@@ -1,5 +1,5 @@
 {
 	"build": {
-		"devPath": "http://localhost:8081"
+		"devUrl": "http://localhost:8081"
 	}
 }

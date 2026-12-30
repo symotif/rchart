@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import { invoke } from '@tauri-apps/api/tauri';
+	import { invoke } from '@tauri-apps/api/core';
 	import type { DiagnosisWithMedications, Medication, DiagnosisCategory, Prescription } from '$lib/types/patient';
 	import { CATEGORY_COLORS } from '$lib/types/patient';
 	import { ToastStore } from '../../../stores/ToastStore';

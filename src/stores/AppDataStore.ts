@@ -2,7 +2,7 @@
 // Global store for preloaded app data to avoid loading delays
 
 import { writable, get } from 'svelte/store';
-import { invoke } from '@tauri-apps/api/tauri';
+import { invoke } from '@tauri-apps/api/core';
 import type { Patient } from '$lib/types/patient';
 import type { PatientList, PatientListWithPatients } from '$lib/types/patientList';
 

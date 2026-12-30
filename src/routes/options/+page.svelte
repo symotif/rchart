@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { invoke } from '@tauri-apps/api/tauri';
+	import { invoke } from '@tauri-apps/api/core';
 	import { ThemeStore, toggleTheme } from '../../stores/ThemeStore';
 	import type { UserFullData, UserSettings } from '$lib/types/user';
 	import { LANGUAGE_OPTIONS } from '$lib/types/user';

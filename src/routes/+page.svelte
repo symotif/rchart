@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { invoke } from '@tauri-apps/api/tauri';
+	import { invoke } from '@tauri-apps/api/core';
 	import { goto } from '$app/navigation';
 	import { addTab } from '../stores/TabStore';
 	import Calendar from '$lib/components/calendar/Calendar.svelte';

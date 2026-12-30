@@ -20,3 +20,6 @@ node_modules
 !.env.example
 .vercel
 .output
+
+# Tauri 2 generated ACL schemas
+/src-tauri/gen/schemas
